@@ -1,0 +1,17 @@
+{
+  "name": "qatalyzer",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace @qatalyzer/api run dev",
+    "dev:ai": "python -m uvicorn src.api.main:app --app-dir services/ai-services --reload --port 5000",
+    "test:api": "npm --workspace @qatalyzer/api run test",
+    "test:ai": "PYTHONPATH=services/ai-services python -m unittest discover -s services/ai-services/tests",
+    "test": "npm run test:api && npm run test:ai"
+  }
+}
